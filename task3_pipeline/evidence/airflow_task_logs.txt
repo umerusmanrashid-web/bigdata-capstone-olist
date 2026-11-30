@@ -1,85 +1,85 @@
-[2026-11-30T22:11:32.904+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
-[2026-11-30T22:11:32.920+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.extract manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:32.927+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.extract manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:32.927+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
-[2026-11-30T22:11:32.938+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): extract> on 2026-11-30 22:11:27+00:00
-[2026-11-30T22:11:32.950+0000] {standard_task_runner.py:72} INFO - Started process 384 to run task
-[2026-11-30T22:11:32.952+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'extract', 'manual__portfolio_evidence', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmpl2woxzu0']
-[2026-11-30T22:11:32.954+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask extract
-[2026-11-30T22:11:32.993+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.extract manual__portfolio_evidence [running]> on host 63825fd1ab34
-[2026-11-30T22:11:33.081+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:11:27+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
-[2026-11-30T22:11:33.082+0000] {taskinstance.py:732} INFO - ::endgroup::
-[2026-11-30T22:11:33.861+0000] {logging_mixin.py:190} INFO - Extracted rows: {'orders': 99441, 'reviews': 99224, 'customers': 99441}
-[2026-11-30T22:11:33.861+0000] {python.py:240} INFO - Done. Returned value was: {'staging': '/tmp/olist_etl/manual__portfolio_evidence', 'rows': {'orders': 99441, 'reviews': 99224, 'customers': 99441}}
-[2026-11-30T22:11:33.877+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
-[2026-11-30T22:11:33.878+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=extract, run_id=manual__portfolio_evidence, execution_date=20261130T221127, start_date=20261130T221132, end_date=20261130T221133
-[2026-11-30T22:11:33.929+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
-[2026-11-30T22:11:33.948+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
-[2026-11-30T22:11:33.948+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
-[2026-11-30T22:11:36.740+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
-[2026-11-30T22:11:36.753+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.load manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:36.760+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.load manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:36.760+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
-[2026-11-30T22:11:36.767+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): load> on 2026-11-30 22:11:27+00:00
-[2026-11-30T22:11:36.775+0000] {standard_task_runner.py:72} INFO - Started process 399 to run task
-[2026-11-30T22:11:36.778+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'load', 'manual__portfolio_evidence', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmp1uli4atw']
-[2026-11-30T22:11:36.780+0000] {standard_task_runner.py:105} INFO - Job 9: Subtask load
-[2026-11-30T22:11:36.814+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.load manual__portfolio_evidence [running]> on host 63825fd1ab34
-[2026-11-30T22:11:36.875+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:11:27+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
-[2026-11-30T22:11:36.875+0000] {taskinstance.py:732} INFO - ::endgroup::
-[2026-11-30T22:11:36.912+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
-[2026-11-30T22:11:36.913+0000] {base.py:84} INFO - Retrieving connection 'olist_dw'
-[2026-11-30T22:11:37.325+0000] {logging_mixin.py:190} INFO - Loaded 10608 rows into olist_dw.delivery_kpi_daily_state
-[2026-11-30T22:11:37.326+0000] {python.py:240} INFO - Done. Returned value was: 10608
-[2026-11-30T22:11:37.353+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
-[2026-11-30T22:11:37.354+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=load, run_id=manual__portfolio_evidence, execution_date=20261130T221127, start_date=20261130T221136, end_date=20261130T221137
-[2026-11-30T22:11:37.432+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
-[2026-11-30T22:11:37.451+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
-[2026-11-30T22:11:37.453+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
-[2026-11-30T22:11:34.646+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
-[2026-11-30T22:11:34.661+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.transform manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:34.668+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.transform manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:34.669+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
-[2026-11-30T22:11:34.676+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): transform> on 2026-11-30 22:11:27+00:00
-[2026-11-30T22:11:34.684+0000] {standard_task_runner.py:72} INFO - Started process 388 to run task
-[2026-11-30T22:11:34.688+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'transform', 'manual__portfolio_evidence', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmp5gr5dzty']
-[2026-11-30T22:11:34.690+0000] {standard_task_runner.py:105} INFO - Job 8: Subtask transform
-[2026-11-30T22:11:34.734+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.transform manual__portfolio_evidence [running]> on host 63825fd1ab34
-[2026-11-30T22:11:34.803+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:11:27+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
-[2026-11-30T22:11:34.804+0000] {taskinstance.py:732} INFO - ::endgroup::
-[2026-11-30T22:11:35.392+0000] {logging_mixin.py:190} INFO - Transformed: 10608 day x state rows covering 96470 delivered orders (6534 late); 2971 non-delivered/invalid orders excluded
-[2026-11-30T22:11:35.392+0000] {python.py:240} INFO - Done. Returned value was: {'path': '/tmp/olist_etl/manual__portfolio_evidence/kpi_daily_state.csv', 'kpi_rows': 10608, 'orders_total': 96470, 'late_total': 6534, 'dropped_orders': 2971}
-[2026-11-30T22:11:35.410+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
-[2026-11-30T22:11:35.410+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=transform, run_id=manual__portfolio_evidence, execution_date=20261130T221127, start_date=20261130T221134, end_date=20261130T221135
-[2026-11-30T22:11:35.463+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
-[2026-11-30T22:11:35.482+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
-[2026-11-30T22:11:35.483+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
-[2026-11-30T22:11:37.817+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
-[2026-11-30T22:11:37.832+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.validate manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:37.840+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.validate manual__portfolio_evidence [queued]>
-[2026-11-30T22:11:37.840+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
-[2026-11-30T22:11:37.848+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): validate> on 2026-11-30 22:11:27+00:00
-[2026-11-30T22:11:37.856+0000] {standard_task_runner.py:72} INFO - Started process 403 to run task
-[2026-11-30T22:11:37.860+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'validate', 'manual__portfolio_evidence', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmpqg9j71tv']
-[2026-11-30T22:11:37.862+0000] {standard_task_runner.py:105} INFO - Job 10: Subtask validate
-[2026-11-30T22:11:37.901+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.validate manual__portfolio_evidence [running]> on host 63825fd1ab34
-[2026-11-30T22:11:37.979+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:11:27+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
-[2026-11-30T22:11:37.980+0000] {taskinstance.py:732} INFO - ::endgroup::
-[2026-11-30T22:11:37.999+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
-[2026-11-30T22:11:37.999+0000] {base.py:84} INFO - Retrieving connection 'olist_dw'
-[2026-11-30T22:11:38.004+0000] {sql.py:511} INFO - Running statement: SELECT COUNT(*), SUM(orders), SUM(late_orders) FROM delivery_kpi_daily_state, parameters: None
-[2026-11-30T22:11:38.005+0000] {sql.py:520} INFO - Rows affected: 1
-[2026-11-30T22:11:38.008+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:470 DeprecationWarning: Import of fetch_one_handler from the 'airflow.providers.common.sql.hooks' module is deprecated and will
+[2026-11-30T22:19:19.404+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-30T22:19:19.414+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.extract manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:19.418+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.extract manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:19.419+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-30T22:19:19.426+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): extract> on 2026-11-30 22:19:13+00:00
+[2026-11-30T22:19:19.434+0000] {standard_task_runner.py:72} INFO - Started process 374 to run task
+[2026-11-30T22:19:19.436+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'extract', 'manual__portfolio_evidence', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmpwa5fbf09']
+[2026-11-30T22:19:19.438+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask extract
+[2026-11-30T22:19:19.472+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.extract manual__portfolio_evidence [running]> on host cb1fdc6ab511
+[2026-11-30T22:19:19.533+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:19:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
+[2026-11-30T22:19:19.534+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-30T22:19:20.293+0000] {logging_mixin.py:190} INFO - Extracted rows: {'orders': 99441, 'reviews': 99224, 'customers': 99441}
+[2026-11-30T22:19:20.294+0000] {python.py:240} INFO - Done. Returned value was: {'staging': '/tmp/olist_etl/manual__portfolio_evidence', 'rows': {'orders': 99441, 'reviews': 99224, 'customers': 99441}}
+[2026-11-30T22:19:20.310+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-30T22:19:20.311+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=extract, run_id=manual__portfolio_evidence, execution_date=20261130T221913, start_date=20261130T221919, end_date=20261130T221920
+[2026-11-30T22:19:20.371+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-30T22:19:20.391+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-30T22:19:20.391+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-11-30T22:19:22.355+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-30T22:19:22.369+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.load manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:22.375+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.load manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:22.375+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-30T22:19:22.381+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): load> on 2026-11-30 22:19:13+00:00
+[2026-11-30T22:19:22.390+0000] {standard_task_runner.py:72} INFO - Started process 389 to run task
+[2026-11-30T22:19:22.393+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'load', 'manual__portfolio_evidence', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmp4lnseecs']
+[2026-11-30T22:19:22.394+0000] {standard_task_runner.py:105} INFO - Job 9: Subtask load
+[2026-11-30T22:19:22.430+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.load manual__portfolio_evidence [running]> on host cb1fdc6ab511
+[2026-11-30T22:19:22.490+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:19:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
+[2026-11-30T22:19:22.491+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-30T22:19:22.530+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-11-30T22:19:22.530+0000] {base.py:84} INFO - Retrieving connection 'olist_dw'
+[2026-11-30T22:19:22.675+0000] {logging_mixin.py:190} INFO - Loaded 10608 rows into olist_dw.delivery_kpi_daily_state
+[2026-11-30T22:19:22.675+0000] {python.py:240} INFO - Done. Returned value was: 10608
+[2026-11-30T22:19:22.691+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-30T22:19:22.691+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=load, run_id=manual__portfolio_evidence, execution_date=20261130T221913, start_date=20261130T221922, end_date=20261130T221922
+[2026-11-30T22:19:22.726+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-30T22:19:22.742+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-30T22:19:22.743+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-11-30T22:19:20.896+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-30T22:19:20.909+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.transform manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:20.915+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.transform manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:20.915+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-30T22:19:20.921+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): transform> on 2026-11-30 22:19:13+00:00
+[2026-11-30T22:19:20.930+0000] {standard_task_runner.py:72} INFO - Started process 378 to run task
+[2026-11-30T22:19:20.933+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'transform', 'manual__portfolio_evidence', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmpm3hkqmau']
+[2026-11-30T22:19:20.935+0000] {standard_task_runner.py:105} INFO - Job 8: Subtask transform
+[2026-11-30T22:19:20.970+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.transform manual__portfolio_evidence [running]> on host cb1fdc6ab511
+[2026-11-30T22:19:21.038+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='transform' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:19:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
+[2026-11-30T22:19:21.039+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-30T22:19:21.582+0000] {logging_mixin.py:190} INFO - Transformed: 10608 day x state rows covering 96470 delivered orders (6534 late); 2971 non-delivered/invalid orders excluded
+[2026-11-30T22:19:21.583+0000] {python.py:240} INFO - Done. Returned value was: {'path': '/tmp/olist_etl/manual__portfolio_evidence/kpi_daily_state.csv', 'kpi_rows': 10608, 'orders_total': 96470, 'late_total': 6534, 'dropped_orders': 2971}
+[2026-11-30T22:19:21.603+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-30T22:19:21.603+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=transform, run_id=manual__portfolio_evidence, execution_date=20261130T221913, start_date=20261130T221920, end_date=20261130T221921
+[2026-11-30T22:19:21.668+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-30T22:19:21.691+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-30T22:19:21.697+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-11-30T22:19:23.419+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-30T22:19:23.433+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: olist_delivery_etl.validate manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:23.440+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: olist_delivery_etl.validate manual__portfolio_evidence [queued]>
+[2026-11-30T22:19:23.440+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-30T22:19:23.446+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): validate> on 2026-11-30 22:19:13+00:00
+[2026-11-30T22:19:23.454+0000] {standard_task_runner.py:72} INFO - Started process 393 to run task
+[2026-11-30T22:19:23.456+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'olist_delivery_etl', 'validate', 'manual__portfolio_evidence', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/olist_delivery_etl.py', '--cfg-path', '/tmp/tmpl65dexnc']
+[2026-11-30T22:19:23.458+0000] {standard_task_runner.py:105} INFO - Job 10: Subtask validate
+[2026-11-30T22:19:23.493+0000] {task_command.py:467} INFO - Running <TaskInstance: olist_delivery_etl.validate manual__portfolio_evidence [running]> on host cb1fdc6ab511
+[2026-11-30T22:19:23.558+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='olist_delivery_etl' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T22:19:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__portfolio_evidence'
+[2026-11-30T22:19:23.559+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-30T22:19:23.576+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-11-30T22:19:23.577+0000] {base.py:84} INFO - Retrieving connection 'olist_dw'
+[2026-11-30T22:19:23.580+0000] {sql.py:511} INFO - Running statement: SELECT COUNT(*), SUM(orders), SUM(late_orders) FROM delivery_kpi_daily_state, parameters: None
+[2026-11-30T22:19:23.582+0000] {sql.py:520} INFO - Rows affected: 1
+[2026-11-30T22:19:23.585+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:470 DeprecationWarning: Import of fetch_one_handler from the 'airflow.providers.common.sql.hooks' module is deprecated and will
 be removed in the future. Please import it from 'airflow.providers.common.sql.hooks.handlers'.
-[2026-11-30T22:11:38.009+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:471 DeprecationWarning: Import of return_single_query_results from the 'airflow.providers.common.sql.hooks' module is deprecated and will
+[2026-11-30T22:19:23.586+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:471 DeprecationWarning: Import of return_single_query_results from the 'airflow.providers.common.sql.hooks' module is deprecated and will
 be removed in the future. Please import it from 'airflow.providers.common.sql.hooks.handlers'.
-[2026-11-30T22:11:38.010+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:486 DeprecationWarning: Import of return_single_query_results from the 'airflow.providers.common.sql.hooks' module is deprecated and will
+[2026-11-30T22:19:23.587+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py:486 DeprecationWarning: Import of return_single_query_results from the 'airflow.providers.common.sql.hooks' module is deprecated and will
 be removed in the future. Please import it from 'airflow.providers.common.sql.hooks.handlers'.
-[2026-11-30T22:11:38.010+0000] {logging_mixin.py:190} INFO - Warehouse check: rows=10608, orders=96470, late=6534
-[2026-11-30T22:11:38.010+0000] {logging_mixin.py:190} INFO - Reconciled OK. National on-time rate: 93.23%
-[2026-11-30T22:11:38.015+0000] {python.py:240} INFO - Done. Returned value was: None
-[2026-11-30T22:11:38.022+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
-[2026-11-30T22:11:38.022+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=validate, run_id=manual__portfolio_evidence, execution_date=20261130T221127, start_date=20261130T221137, end_date=20261130T221138
-[2026-11-30T22:11:38.076+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
-[2026-11-30T22:11:38.087+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
-[2026-11-30T22:11:38.088+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-11-30T22:19:23.587+0000] {logging_mixin.py:190} INFO - Warehouse check: rows=10608, orders=96470, late=6534
+[2026-11-30T22:19:23.587+0000] {logging_mixin.py:190} INFO - Reconciled OK. National on-time rate: 93.23%
+[2026-11-30T22:19:23.591+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-11-30T22:19:23.597+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-30T22:19:23.598+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=olist_delivery_etl, task_id=validate, run_id=manual__portfolio_evidence, execution_date=20261130T221913, start_date=20261130T221923, end_date=20261130T221923
+[2026-11-30T22:19:23.629+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-30T22:19:23.641+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-30T22:19:23.642+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

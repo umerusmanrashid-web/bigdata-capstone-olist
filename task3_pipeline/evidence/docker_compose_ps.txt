@@ -14,13 +14,13 @@ bigdata-capstone-kafdrop-1          obsidiandynamics/kafdrop          4.0.2     
 bigdata-capstone-kafka-1            apache/kafka                      3.8.0               linux/amd64         c89f315cff96        207MB               2 years ago
 bigdata-capstone-mongo-1            mongo                             7.0                 linux/amd64         41e8195b2791        301MB               10 days ago
 bigdata-capstone-postgres-1         postgres                          16                  linux/amd64         ce8115080264        166MB               6 days ago
-bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook   latest              linux/amd64         a9354948fc95        578MB               About a minute ago
+bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook   latest              linux/amd64         75f76758a3d8        578MB               About a minute ago
 
 $ docker stats --no-stream
 NAME                                CPU %     MEM USAGE / LIMIT
-bigdata-capstone-airflow-1          3.18%     1.586GiB / 15.61GiB
-bigdata-capstone-kafdrop-1          0.09%     278MiB / 15.61GiB
-bigdata-capstone-postgres-1         1.07%     70.67MiB / 15.61GiB
-bigdata-capstone-mongo-1            0.33%     73.04MiB / 15.61GiB
-bigdata-capstone-kafka-1            18.15%    275.8MiB / 15.61GiB
-bigdata-capstone-spark-notebook-1   0.00%     66.84MiB / 15.61GiB
+bigdata-capstone-airflow-1          1.89%     1.596GiB / 15.61GiB
+bigdata-capstone-kafdrop-1          0.07%     314MiB / 15.61GiB
+bigdata-capstone-postgres-1         0.56%     70.62MiB / 15.61GiB
+bigdata-capstone-mongo-1            0.29%     73.01MiB / 15.61GiB
+bigdata-capstone-kafka-1            1.28%     277.6MiB / 15.61GiB
+bigdata-capstone-spark-notebook-1   0.00%     66.83MiB / 15.61GiB

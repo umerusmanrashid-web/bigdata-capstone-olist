@@ -1,13 +1,4 @@
 Consuming 'olist-order-events' as group 'delivery-monitor' ... (Ctrl+C to stop)
-%3|1796076733.060|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.163|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.215|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.266|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.369|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.421|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.473|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.524|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
-%3|1796076733.627|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
   LATE  order=9490f95b… state=RJ 1 day(s) late (partition 2, offset 4)
   LATE  order=884b4288… state=SP 2 day(s) late (partition 0, offset 55)
   LATE  order=732016d1… state=SP 1 day(s) late (partition 0, offset 79)
@@ -25,7 +16,7 @@ Consuming 'olist-order-events' as group 'delivery-monitor' ... (Ctrl+C to stop)
 
 Processed 2000 events from partitions {0: 1204, 1: 153, 2: 643}
 Late deliveries: 176 (8.8%)
-Median end-to-end latency (producer send -> consumer): 17 ms
+Median end-to-end latency (producer send -> consumer): 16 ms
 
 state   events  late  late %  avg days late
 SP         900    85    9.4%            7.6
