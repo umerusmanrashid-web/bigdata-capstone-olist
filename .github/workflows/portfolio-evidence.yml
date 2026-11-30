@@ -93,7 +93,7 @@ jobs:
           docker compose exec -T airflow airflow dags unpause olist_delivery_etl
           docker compose exec -T airflow airflow dags trigger olist_delivery_etl -r manual__portfolio_evidence
           for i in $(seq 1 90); do
-            STATE=$(docker compose exec -T airflow airflow dags state olist_delivery_etl manual__portfolio_evidence 2>/dev/null | tail -1)
+            STATE=$(psql -d airflow -tAc "SELECT state FROM dag_run WHERE dag_id='olist_delivery_etl' AND run_id='manual__portfolio_evidence'")
             echo "run state: $STATE"
             [ "$STATE" = "success" ] && break
             [ "$STATE" = "failed" ] && exit 1
@@ -149,11 +149,11 @@ jobs:
             task3_pipeline/evidence/
 
       - name: Commit executed notebooks and evidence back to the repository
-        if: success()
+        if: always()
         run: |
           git config user.name "portfolio-evidence-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add EVIDENCE_RUN.txt task1_sql_nosql/Task1_SQL_Analysis.ipynb task2_pyspark/Task2_PySpark_Olist.ipynb \
+          git add -A EVIDENCE_RUN.txt task1_sql_nosql/Task1_SQL_Analysis.ipynb task2_pyspark/Task2_PySpark_Olist.ipynb \
                   task2_pyspark/evidence task3_pipeline/evidence
           git commit -m "Evidence: executed notebooks and screenshots [skip ci]" || echo "nothing to commit"
           git push
