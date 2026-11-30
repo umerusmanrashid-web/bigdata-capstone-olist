@@ -23,7 +23,7 @@ DATA_DIR = Path(os.getenv("OLIST_DATA_DIR", Path(__file__).resolve().parents[2] 
 
 
 def ensure_topic(bootstrap: str, partitions: int = 3) -> None:
-    admin = AdminClient({"bootstrap.servers": bootstrap})
+    admin = AdminClient({"bootstrap.servers": bootstrap, "broker.address.family": "v4"})
     if TOPIC in admin.list_topics(timeout=10).topics:
         return
     futures = admin.create_topics([NewTopic(TOPIC, num_partitions=partitions, replication_factor=1)])
@@ -56,7 +56,7 @@ def main() -> None:
     if args.create_topic_only:
         print(f"Topic '{TOPIC}' is ready")
         return
-    producer = Producer({"bootstrap.servers": args.bootstrap, "acks": "all",
+    producer = Producer({"bootstrap.servers": args.bootstrap, "broker.address.family": "v4", "acks": "all",
                          "enable.idempotence": True, "linger.ms": 20, "client.id": "olist-producer"})
     acked, failed = Counter(), 0
 

@@ -28,7 +28,7 @@ def main() -> None:
     parser.add_argument("--summary", default="task3_pipeline/evidence/kafka_consumer_summary.json")
     args = parser.parse_args()
 
-    consumer = Consumer({"bootstrap.servers": args.bootstrap, "group.id": args.group,
+    consumer = Consumer({"bootstrap.servers": args.bootstrap, "broker.address.family": "v4", "group.id": args.group,
                          "auto.offset.reset": "earliest", "enable.auto.commit": True})
     consumer.subscribe([TOPIC])
 
