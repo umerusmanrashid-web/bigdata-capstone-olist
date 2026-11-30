@@ -1,11 +1,11 @@
 $ docker compose ps
 NAME                                IMAGE                              STATUS                    PORTS
-bigdata-capstone-airflow-1          apache/airflow:2.10.5-python3.11   Up 20 seconds (healthy)   127.0.0.1:8080->8080/tcp
-bigdata-capstone-kafdrop-1          obsidiandynamics/kafdrop:4.0.2     Up 29 seconds             127.0.0.1:9000->9000/tcp
-bigdata-capstone-kafka-1            apache/kafka:3.8.0                 Up 41 seconds (healthy)   127.0.0.1:9092->9092/tcp
-bigdata-capstone-mongo-1            mongo:7.0                          Up 41 seconds (healthy)   127.0.0.1:27017->27017/tcp
-bigdata-capstone-postgres-1         postgres:16                        Up 41 seconds (healthy)   127.0.0.1:5432->5432/tcp
-bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook    Up 41 seconds             127.0.0.1:4040->4040/tcp, 127.0.0.1:8889->8888/tcp
+bigdata-capstone-airflow-1          apache/airflow:2.10.5-python3.11   Up 30 seconds (healthy)   127.0.0.1:8080->8080/tcp
+bigdata-capstone-kafdrop-1          obsidiandynamics/kafdrop:4.0.2     Up 44 seconds             127.0.0.1:9000->9000/tcp
+bigdata-capstone-kafka-1            apache/kafka:3.8.0                 Up 56 seconds (healthy)   127.0.0.1:9092->9092/tcp
+bigdata-capstone-mongo-1            mongo:7.0                          Up 56 seconds (healthy)   127.0.0.1:27017->27017/tcp
+bigdata-capstone-postgres-1         postgres:16                        Up 56 seconds (healthy)   127.0.0.1:5432->5432/tcp
+bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook    Up 56 seconds             127.0.0.1:4040->4040/tcp, 127.0.0.1:8889->8888/tcp
 
 $ docker compose images
 CONTAINER                           REPOSITORY                        TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
@@ -14,13 +14,13 @@ bigdata-capstone-kafdrop-1          obsidiandynamics/kafdrop          4.0.2     
 bigdata-capstone-kafka-1            apache/kafka                      3.8.0               linux/amd64         c89f315cff96        207MB               2 years ago
 bigdata-capstone-mongo-1            mongo                             7.0                 linux/amd64         41e8195b2791        301MB               10 days ago
 bigdata-capstone-postgres-1         postgres                          16                  linux/amd64         ce8115080264        166MB               6 days ago
-bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook   latest              linux/amd64         8b0976245bb4        578MB               About a minute ago
+bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook   latest              linux/amd64         a9354948fc95        578MB               About a minute ago
 
 $ docker stats --no-stream
 NAME                                CPU %     MEM USAGE / LIMIT
-bigdata-capstone-airflow-1          2.39%     1.589GiB / 15.61GiB
-bigdata-capstone-kafdrop-1          0.04%     323.4MiB / 15.61GiB
-bigdata-capstone-postgres-1         0.77%     69.53MiB / 15.61GiB
-bigdata-capstone-mongo-1            0.18%     72.62MiB / 15.61GiB
-bigdata-capstone-kafka-1            5.60%     281.4MiB / 15.61GiB
+bigdata-capstone-airflow-1          3.18%     1.586GiB / 15.61GiB
+bigdata-capstone-kafdrop-1          0.09%     278MiB / 15.61GiB
+bigdata-capstone-postgres-1         1.07%     70.67MiB / 15.61GiB
+bigdata-capstone-mongo-1            0.33%     73.04MiB / 15.61GiB
+bigdata-capstone-kafka-1            18.15%    275.8MiB / 15.61GiB
 bigdata-capstone-spark-notebook-1   0.00%     66.84MiB / 15.61GiB

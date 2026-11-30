@@ -1,7 +1,6 @@
-Created topic 'olist-order-events' with 3 partitions
-sent: {"event_id": "6887bb7e-48b0-4d8f-985f-5f0554455117", "event_type": "order_delivered", "order_id": "725bc6e0462790b11f170e3729723857", "customer_state": "SP", "purchase_ts": "2018-08-22T12:32:55", "delivered_ts": "2018-08-24T17:03:55", "estimated_delivery_date": "2018-08-29", "order_value": 42.86, "sent_at": 1796076119.7761858}
-sent: {"event_id": "4fb0dc30-d845-4a2d-8d07-68ce2e2b16fd", "event_type": "order_delivered", "order_id": "8333c49adbe3515e032c472789e8201e", "customer_state": "RJ", "purchase_ts": "2018-08-15T19:12:20", "delivered_ts": "2018-08-24T17:04:23", "estimated_delivery_date": "2018-09-12", "order_value": 148.0, "sent_at": 1796076119.7813683}
-sent: {"event_id": "51fcbfe4-feb5-4465-b380-8be6dd2a3b6d", "event_type": "order_delivered", "order_id": "73651881d63f2630709963bab45d7525", "customer_state": "SP", "purchase_ts": "2018-08-20T20:51:45", "delivered_ts": "2018-08-24T17:06:29", "estimated_delivery_date": "2018-08-27", "order_value": 53.78, "sent_at": 1796076119.7864685}
+sent: {"event_id": "57d21aa1-d9c2-4368-af80-5479e598787a", "event_type": "order_delivered", "order_id": "725bc6e0462790b11f170e3729723857", "customer_state": "SP", "purchase_ts": "2018-08-22T12:32:55", "delivered_ts": "2018-08-24T17:03:55", "estimated_delivery_date": "2018-08-29", "order_value": 42.86, "sent_at": 1796076739.256605}
+sent: {"event_id": "e1aad706-dd2c-4056-b696-fba36bbd1bb4", "event_type": "order_delivered", "order_id": "8333c49adbe3515e032c472789e8201e", "customer_state": "RJ", "purchase_ts": "2018-08-15T19:12:20", "delivered_ts": "2018-08-24T17:04:23", "estimated_delivery_date": "2018-09-12", "order_value": 148.0, "sent_at": 1796076739.261839}
+sent: {"event_id": "84030789-44f2-4d57-b32f-943ef9233866", "event_type": "order_delivered", "order_id": "73651881d63f2630709963bab45d7525", "customer_state": "SP", "purchase_ts": "2018-08-20T20:51:45", "delivered_ts": "2018-08-24T17:06:29", "estimated_delivery_date": "2018-08-27", "order_value": 53.78, "sent_at": 1796076739.2670205}
 
-Produced 2000 events to 'olist-order-events' in 10.2s (196 events/s); failed: 0
+Produced 2000 events to 'olist-order-events' in 10.3s (194 events/s); failed: 0
 Acknowledged per partition: {0: 1204, 1: 153, 2: 643}

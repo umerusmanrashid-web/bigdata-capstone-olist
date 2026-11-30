@@ -1,22 +1,31 @@
 Consuming 'olist-order-events' as group 'delivery-monitor' ... (Ctrl+C to stop)
+%3|1796076733.060|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.163|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.215|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.266|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.369|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.421|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.473|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.524|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796076733.627|FAIL|rdkafka#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 0ms in state CONNECT)
   LATE  order=9490f95b… state=RJ 1 day(s) late (partition 2, offset 4)
+  LATE  order=884b4288… state=SP 2 day(s) late (partition 0, offset 55)
+  LATE  order=732016d1… state=SP 1 day(s) late (partition 0, offset 79)
+  LATE  order=aa94e99b… state=SP 3 day(s) late (partition 0, offset 81)
   LATE  order=cadf799b… state=RJ 2 day(s) late (partition 2, offset 44)
   LATE  order=84b3b056… state=RJ 4 day(s) late (partition 2, offset 56)
+  LATE  order=ed9fb3a2… state=SP 1 day(s) late (partition 0, offset 125)
   LATE  order=d83e73ca… state=MS 2 day(s) late (partition 2, offset 61)
+  LATE  order=9c3fe119… state=SP 3 day(s) late (partition 0, offset 131)
   LATE  order=0f213d70… state=MS 9 day(s) late (partition 2, offset 66)
-  LATE  order=fbdb804c… state=MG 4 day(s) late (partition 2, offset 81)
-  LATE  order=05104976… state=RJ 1 day(s) late (partition 2, offset 89)
-  LATE  order=edd9339c… state=MS 3 day(s) late (partition 2, offset 103)
-  LATE  order=a5e7b733… state=MG 3 day(s) late (partition 2, offset 145)
-  LATE  order=5b9e9502… state=RJ 7 day(s) late (partition 2, offset 186)
-  ...processed 500 events, 22 late (4.4%)
-  ...processed 1000 events, 82 late (8.2%)
-  ...processed 1500 events, 123 late (8.2%)
+  ...processed 500 events, 28 late (5.6%)
+  ...processed 1000 events, 61 late (6.1%)
+  ...processed 1500 events, 94 late (6.3%)
   ...processed 2000 events, 176 late (8.8%)
 
 Processed 2000 events from partitions {0: 1204, 1: 153, 2: 643}
 Late deliveries: 176 (8.8%)
-Median end-to-end latency (producer send -> consumer): 8353 ms
+Median end-to-end latency (producer send -> consumer): 17 ms
 
 state   events  late  late %  avg days late
 SP         900    85    9.4%            7.6
