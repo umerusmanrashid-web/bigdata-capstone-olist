@@ -1,0 +1,144 @@
+{
+  "topic": "olist-order-events",
+  "group": "delivery-monitor",
+  "events": 2000,
+  "late_events": 176,
+  "late_rate": 0.088,
+  "partitions": {
+    "2": 643,
+    "1": 153,
+    "0": 1204
+  },
+  "by_state": {
+    "SP": {
+      "events": 900,
+      "late": 85,
+      "late_rate": 0.0944
+    },
+    "RJ": {
+      "events": 239,
+      "late": 26,
+      "late_rate": 0.1088
+    },
+    "MG": {
+      "events": 207,
+      "late": 11,
+      "late_rate": 0.0531
+    },
+    "RS": {
+      "events": 117,
+      "late": 10,
+      "late_rate": 0.0855
+    },
+    "PE": {
+      "events": 39,
+      "late": 8,
+      "late_rate": 0.2051
+    },
+    "MS": {
+      "events": 20,
+      "late": 7,
+      "late_rate": 0.35
+    },
+    "BA": {
+      "events": 54,
+      "late": 5,
+      "late_rate": 0.0926
+    },
+    "PR": {
+      "events": 101,
+      "late": 4,
+      "late_rate": 0.0396
+    },
+    "GO": {
+      "events": 49,
+      "late": 4,
+      "late_rate": 0.0816
+    },
+    "PB": {
+      "events": 18,
+      "late": 4,
+      "late_rate": 0.2222
+    },
+    "DF": {
+      "events": 50,
+      "late": 3,
+      "late_rate": 0.06
+    },
+    "SC": {
+      "events": 62,
+      "late": 2,
+      "late_rate": 0.0323
+    },
+    "ES": {
+      "events": 43,
+      "late": 2,
+      "late_rate": 0.0465
+    },
+    "MA": {
+      "events": 9,
+      "late": 2,
+      "late_rate": 0.2222
+    },
+    "CE": {
+      "events": 20,
+      "late": 1,
+      "late_rate": 0.05
+    },
+    "PA": {
+      "events": 12,
+      "late": 1,
+      "late_rate": 0.0833
+    },
+    "AL": {
+      "events": 5,
+      "late": 1,
+      "late_rate": 0.2
+    },
+    "MT": {
+      "events": 16,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "RN": {
+      "events": 14,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "SE": {
+      "events": 8,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "PI": {
+      "events": 7,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "AM": {
+      "events": 3,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "TO": {
+      "events": 2,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "AC": {
+      "events": 2,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "AP": {
+      "events": 2,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    "RO": {
+      "events": 1,
+      "late": 0,
+      "late_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,33 @@
+Consuming 'olist-order-events' as group 'delivery-monitor' ... (Ctrl+C to stop)
+  LATE  order=9490f95b… state=RJ 1 day(s) late (partition 2, offset 4)
+  LATE  order=cadf799b… state=RJ 2 day(s) late (partition 2, offset 44)
+  LATE  order=84b3b056… state=RJ 4 day(s) late (partition 2, offset 56)
+  LATE  order=d83e73ca… state=MS 2 day(s) late (partition 2, offset 61)
+  LATE  order=0f213d70… state=MS 9 day(s) late (partition 2, offset 66)
+  LATE  order=fbdb804c… state=MG 4 day(s) late (partition 2, offset 81)
+  LATE  order=05104976… state=RJ 1 day(s) late (partition 2, offset 89)
+  LATE  order=edd9339c… state=MS 3 day(s) late (partition 2, offset 103)
+  LATE  order=a5e7b733… state=MG 3 day(s) late (partition 2, offset 145)
+  LATE  order=5b9e9502… state=RJ 7 day(s) late (partition 2, offset 186)
+  ...processed 500 events, 22 late (4.4%)
+  ...processed 1000 events, 82 late (8.2%)
+  ...processed 1500 events, 123 late (8.2%)
+  ...processed 2000 events, 176 late (8.8%)
+
+Processed 2000 events from partitions {0: 1204, 1: 153, 2: 643}
+Late deliveries: 176 (8.8%)
+Median end-to-end latency (producer send -> consumer): 8353 ms
+
+state   events  late  late %  avg days late
+SP         900    85    9.4%            7.6
+RJ         239    26   10.9%           15.8
+MG         207    11    5.3%           14.5
+RS         117    10    8.5%           13.4
+PE          39     8   20.5%           18.9
+MS          20     7   35.0%            6.3
+BA          54     5    9.3%           26.8
+PR         101     4    4.0%            8.2
+GO          49     4    8.2%            9.2
+PB          18     4   22.2%            4.8
+
+Summary written to task3_pipeline/evidence/kafka_consumer_summary.json
