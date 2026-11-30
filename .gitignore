@@ -1,0 +1,10 @@
+.env
+*.env.local
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+task2_pyspark/output/
+spark-warehouse/
+metastore_db/
+derby.log
+*.pyc

@@ -1,0 +1,130 @@
+# Big Data & Cloud-based AI Systems – capstone environment
+# One Compose project for all portfolio services. Credentials are read from .env (never committed).
+#   cp .env.example .env   # then edit the passwords
+#   docker compose up -d --build
+name: bigdata-capstone
+
+x-pg-env: &pg_env
+  POSTGRES_USER: ${POSTGRES_USER:-lab_user}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+services:
+  # Task 1 (Week 1 lab database) + target warehouse for the Airflow ETL (Task 3B)
+  postgres:
+    image: postgres:16
+    environment:
+      <<: *pg_env
+      POSTGRES_DB: ecommerce_lab
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./task3_pipeline/postgres-init/01_ecommerce_lab_seed.sql:/docker-entrypoint-initdb.d/01_ecommerce_lab_seed.sql:ro
+      - ./task3_pipeline/postgres-init/02_create_databases.sql:/docker-entrypoint-initdb.d/02_create_databases.sql:ro
+    healthcheck:
+      # TCP check against olist_dw: only passes after the seed has finished and the final server is up
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d olist_dw"]
+      interval: 5s
+      timeout: 5s
+      retries: 120
+
+  # Task 1B (Week 1 Lab 1B document store)
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # Task 2 (Week 2 lab PySpark + JupyterLab image)
+  spark-notebook:
+    build: ./task2_pyspark
+    ports:
+      - "127.0.0.1:8889:8888"   # JupyterLab
+      - "127.0.0.1:4040:4040"   # Spark UI while a session is running
+    environment:
+      OLIST_DATA_DIR: /work/data/olist
+    volumes:
+      - .:/work
+
+  # Task 3B – Airflow (webserver + scheduler + triggerer in one container, LocalExecutor)
+  airflow:
+    image: apache/airflow:2.10.5-python3.11
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-lab_user}:${POSTGRES_PASSWORD}@postgres:5432/airflow
+      AIRFLOW_CONN_OLIST_DW: postgresql://${POSTGRES_USER:-lab_user}:${POSTGRES_PASSWORD}@postgres:5432/olist_dw
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Set AIRFLOW_ADMIN_PASSWORD in .env}
+      OLIST_DATA_DIR: /opt/airflow/data/olist
+    command: >
+      bash -c "airflow db migrate &&
+               (airflow users create --username admin --password \"$${AIRFLOW_ADMIN_PASSWORD}\"
+                  --firstname Portfolio --lastname Admin --role Admin --email admin@example.invalid || true) &&
+               exec airflow standalone"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./task3_pipeline/airflow/dags:/opt/airflow/dags
+      - ./data/olist:/opt/airflow/data/olist:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/health > /dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 60
+
+  # Task 3C – Kafka broker (single node, KRaft mode – no ZooKeeper)
+  kafka:
+    image: apache/kafka:3.8.0
+    ports:
+      - "127.0.0.1:9092:9092"
+    environment:
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:29092,CONTROLLER://:29093,PLAINTEXT_HOST://:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_RETENTION_HOURS: 168
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  # Task 3C – Kafdrop web UI for topics, partitions, messages and consumer groups
+  kafdrop:
+    image: obsidiandynamics/kafdrop:4.0.2
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKERCONNECT: kafka:29092
+      SERVER_SERVLET_CONTEXTPATH: /
+    ports:
+      - "127.0.0.1:9000:9000"
+
+volumes:
+  pg_data:
+  mongo_data:
+  kafka_data:

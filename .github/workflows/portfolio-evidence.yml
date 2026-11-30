@@ -1,0 +1,163 @@
+# Rebuilds the whole capstone from a clean machine and saves the evidence back into the repo:
+#   Docker Compose stack -> Task 1 SQL notebook -> Task 2 PySpark notebook (+ Spark UI)
+#   -> Airflow ETL run (+ UI) -> Kafka producer/consumer (+ Kafdrop)
+# Runs on every push to main (except evidence-only commits) or manually from the Actions tab.
+name: portfolio-evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/evidence/**"
+      - "**.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-evidence
+  cancel-in-progress: true
+
+jobs:
+  run-portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGDATABASE: ecommerce_lab
+      PGUSER: lab_user
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python packages and headless Chromium
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Create a throw-away .env (random passwords, never committed)
+        run: |
+          PGPW=$(openssl rand -hex 16); AFPW=$(openssl rand -hex 16)
+          echo "::add-mask::$PGPW"; echo "::add-mask::$AFPW"
+          printf "POSTGRES_USER=lab_user\nPOSTGRES_PASSWORD=%s\nAIRFLOW_ADMIN_PASSWORD=%s\n" "$PGPW" "$AFPW" > .env
+          echo "PGPASSWORD=$PGPW" >> "$GITHUB_ENV"
+          echo "AIRFLOW_ADMIN_PASSWORD=$AFPW" >> "$GITHUB_ENV"
+
+      # ---------------- Task 3A: containers ----------------
+      - name: Start the Docker Compose stack
+        run: |
+          docker compose up -d --build --wait --wait-timeout 1200
+          mkdir -p task3_pipeline/evidence
+          {
+            echo "\$ docker compose ps"
+            docker compose ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+            echo
+            echo "\$ docker compose images"
+            docker compose images
+            echo
+            echo "\$ docker stats --no-stream"
+            docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}"
+          } | tee task3_pipeline/evidence/docker_compose_ps.txt
+
+      # ---------------- Task 1: SQL notebook ----------------
+      - name: Execute Task 1 SQL notebook against the containerised PostgreSQL
+        run: |
+          psql -c "SELECT COUNT(*) AS orders FROM orders;"
+          jupyter nbconvert --to notebook --execute --inplace \
+            --ExecutePreprocessor.timeout=900 task1_sql_nosql/Task1_SQL_Analysis.ipynb
+
+      # ---------------- Task 2: PySpark notebook ----------------
+      - name: Execute Task 2 PySpark notebook (captures Spark UI while running)
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace \
+            --ExecutePreprocessor.timeout=2400 task2_pyspark/Task2_PySpark_Olist.ipynb
+
+      # ---------------- Task 3B: Airflow ----------------
+      - name: Run the Airflow ETL DAG and wait for success
+        run: |
+          set -e
+          for i in $(seq 1 60); do
+            docker compose exec -T airflow airflow dags list 2>/dev/null | grep -q olist_delivery_etl && break
+            sleep 5
+          done
+          docker compose exec -T airflow airflow dags unpause olist_delivery_etl
+          docker compose exec -T airflow airflow dags trigger olist_delivery_etl -r manual__portfolio_evidence
+          for i in $(seq 1 90); do
+            STATE=$(docker compose exec -T airflow airflow dags state olist_delivery_etl manual__portfolio_evidence 2>/dev/null | tail -1)
+            echo "run state: $STATE"
+            [ "$STATE" = "success" ] && break
+            [ "$STATE" = "failed" ] && exit 1
+            sleep 10
+          done
+          [ "$STATE" = "success" ]
+          {
+            echo "\$ airflow tasks states-for-dag-run olist_delivery_etl manual__portfolio_evidence"
+            docker compose exec -T airflow airflow tasks states-for-dag-run olist_delivery_etl manual__portfolio_evidence
+            echo
+            echo "\$ airflow dags list-runs -d olist_delivery_etl"
+            docker compose exec -T airflow airflow dags list-runs -d olist_delivery_etl
+            echo
+            echo "\$ psql -d olist_dw  (loaded table check)"
+            psql -d olist_dw -c "SELECT COUNT(*) AS rows, SUM(orders) AS orders, SUM(late_orders) AS late_orders, ROUND(1 - SUM(late_orders)::numeric / SUM(orders), 4) AS on_time_rate FROM delivery_kpi_daily_state;"
+            psql -d olist_dw -c "SELECT customer_state, SUM(orders) AS orders, ROUND(1 - SUM(late_orders)::numeric / SUM(orders), 3) AS on_time_rate, ROUND(AVG(avg_delivery_days), 1) AS avg_delivery_days FROM delivery_kpi_daily_state GROUP BY 1 ORDER BY 3 LIMIT 5;"
+          } | tee task3_pipeline/evidence/airflow_run_cli.txt
+          docker compose exec -T airflow bash -c 'cat /opt/airflow/logs/dag_id=olist_delivery_etl/run_id=manual__portfolio_evidence/task_id=*/attempt=1.log' \
+            > task3_pipeline/evidence/airflow_task_logs.txt || true
+          python scripts/capture_ui_evidence.py airflow task3_pipeline/evidence
+
+      # ---------------- Task 3C: Kafka ----------------
+      - name: Run Kafka producer and consumer, capture Kafdrop
+        run: |
+          python task3_pipeline/kafka/producer.py --limit 2000 --rate 200 | tee task3_pipeline/evidence/kafka_producer_output.txt
+          python task3_pipeline/kafka/consumer.py --group delivery-monitor --idle 15 | tee task3_pipeline/evidence/kafka_consumer_output.txt
+          python scripts/capture_ui_evidence.py kafdrop task3_pipeline/evidence
+
+      - name: Render command-line evidence as images
+        if: always()
+        run: |
+          E=task3_pipeline/evidence
+          python scripts/capture_ui_evidence.py terminal $E $E/docker_compose_ps.txt docker_compose_ps.png "docker compose ps – all capstone services running" || true
+          python scripts/capture_ui_evidence.py terminal $E $E/airflow_run_cli.txt airflow_run_cli.png "Airflow CLI – run states and loaded table" || true
+          python scripts/capture_ui_evidence.py terminal $E $E/kafka_producer_output.txt kafka_producer_output.png "python producer.py" || true
+          python scripts/capture_ui_evidence.py terminal $E $E/kafka_consumer_output.txt kafka_consumer_output.png "python consumer.py" || true
+          {
+            echo "Evidence generated by GitHub Actions run ${GITHUB_RUN_ID} on $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "Commit: ${GITHUB_SHA}"
+            echo "Runner: $(lsb_release -ds 2>/dev/null), Docker $(docker version --format '{{.Server.Version}}')"
+          } > EVIDENCE_RUN.txt
+
+      - name: Upload evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-evidence
+          path: |
+            EVIDENCE_RUN.txt
+            task1_sql_nosql/
+            task2_pyspark/evidence/
+            task2_pyspark/Task2_PySpark_Olist.ipynb
+            task3_pipeline/evidence/
+
+      - name: Commit executed notebooks and evidence back to the repository
+        if: success()
+        run: |
+          git config user.name "portfolio-evidence-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add EVIDENCE_RUN.txt task1_sql_nosql/Task1_SQL_Analysis.ipynb task2_pyspark/Task2_PySpark_Olist.ipynb \
+                  task2_pyspark/evidence task3_pipeline/evidence
+          git commit -m "Evidence: executed notebooks and screenshots [skip ci]" || echo "nothing to commit"
+          git push
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --tail 80

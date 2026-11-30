@@ -1,0 +1,11 @@
+# Python packages for running the notebooks and Kafka scripts on the host
+pyspark==3.5.3
+pandas>=2.2,<3
+matplotlib>=3.8
+psycopg2-binary>=2.9
+confluent-kafka>=2.6
+jupyter>=1.0
+nbconvert>=7.16
+ipykernel>=6.29
+# optional – only for automatic UI screenshots (Spark UI, Airflow, Kafdrop)
+playwright>=1.47
