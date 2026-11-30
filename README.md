@@ -18,7 +18,7 @@ This repository holds my final portfolio for the module. One business theme runs
 ```mermaid
 flowchart LR
     subgraph Sources
-        CSV[(Olist public CSVs<br/>9 files · 1.55M rows)]
+        CSV[(Olist public CSVs<br/>9 files · 1.45M records)]
         SEED[(Week 1 seed<br/>500k orders · 1M items)]
     end
     subgraph Docker["Docker Compose (one network)"]
@@ -90,7 +90,7 @@ set -a && source .env && set +a           # exports PGPASSWORD etc. (PowerShell:
 All ports are bound to `127.0.0.1`, so nothing is exposed to the network.
 
 ## Execution order
-1. **Task 1A – SQL:** open `task1_sql_nosql/Task1_SQL_Analysis.ipynb` → *Restart & Run All* (needs `PGPASSWORD` in the environment). Expected: the four query outputs, then before/after `EXPLAIN ANALYZE` plans. Q4 changes from *Parallel Seq Scan* to *Bitmap Index Scan* and runs about 20× faster.
+1. **Task 1A – SQL:** open `task1_sql_nosql/Task1_SQL_Analysis.ipynb` → *Restart & Run All* (needs `PGPASSWORD` in the environment). Expected: the four query outputs, then before/after `EXPLAIN ANALYZE` plans. Q4 changes from *Parallel Seq Scan* to *Bitmap Index Scan* and runs over 90% faster.
 2. **Task 1B – NoSQL:** read `NoSQL_Design_Brief.pdf` (design only; uses the Week 1 Lab 1B MongoDB data).
 3. **Task 2 – PySpark:** run `task2_pyspark/Task2_PySpark_Olist.ipynb`, either in JupyterLab at :8889 (Docker) or on the host with `jupyter lab`. Expected runtime is 3–6 minutes. Outputs: cleaning statistics, 4 KPI tables, 2 charts, partition-pruning timings and plans, Spark UI screenshots, and curated data in `task2_pyspark/output/`.
 4. **Task 3B – Airflow:** in the UI, unpause `olist_delivery_etl` and trigger it, or from the CLI:
@@ -102,8 +102,9 @@ All ports are bound to `127.0.0.1`, so nothing is exposed to the network.
    Expected: all four tasks green, and 10,608 rows covering 96,470 delivered orders loaded into `olist_dw.delivery_kpi_daily_state`.
 5. **Task 3C – Kafka:** in two terminals:
    ```bash
-   python task3_pipeline/kafka/producer.py --limit 2000 --rate 200
-   python task3_pipeline/kafka/consumer.py --group delivery-monitor --idle 15
+   python task3_pipeline/kafka/producer.py --create-topic-only          # once
+   python task3_pipeline/kafka/consumer.py --group delivery-monitor --idle 20   # terminal 1 (start first)
+   python task3_pipeline/kafka/producer.py --limit 2000 --rate 200      # terminal 2
    ```
    Then open Kafdrop → topic `olist-order-events` to see 3 partitions, 2,000 messages and consumer group `delivery-monitor` with zero lag.
 6. **Stop:** `docker compose stop` (data kept) or `docker compose down -v` (removes volumes).
@@ -137,7 +138,7 @@ All ports are bound to `127.0.0.1`, so nothing is exposed to the network.
 
 **Airflow task sequence (3B).** `extract` reads the orders, reviews and customers CSVs, keeping only the needed columns, and validates their structure. `transform` keeps delivered orders with valid dates, computes delivery days and the late flag, keeps the latest review per order, and aggregates to one row per purchase date and state. `load` creates the target table if needed and replaces its contents in a single transaction, so re-running never duplicates rows. `validate` reconciles the loaded row, order and late-order totals with the transform output and fails the run if they differ. The dependencies are `extract >> transform >> load >> validate`, so nothing is published unless the previous step succeeded.
 
-**Kafka processing (3C).** The producer replays the 2,000 most recent delivered orders as JSON events, keyed by customer state. That keeps each state's events in order within one partition. It uses `acks=all` with idempotence enabled. The consumer (group `delivery-monitor`) **filters** late deliveries (delivered after the promised date) and prints an alert for each, and **counts** events, late events and late rate per state. Auto-committed offsets give at-least-once processing.
+**Kafka processing (3C).** The consumer is started first and the producer second, so events are processed as they arrive. The producer replays the 2,000 most recent delivered orders as JSON events, keyed by customer state. That keeps each state's events in order within one partition. It uses `acks=all` with idempotence enabled. The consumer (group `delivery-monitor`) **filters** late deliveries (delivered after the promised date) and prints an alert for each, and **counts** events, late events and late rate per state. Auto-committed offsets give at-least-once processing.
 
 ## Security notes
 No passwords, tokens or `.env` files are committed. Compose reads credentials from `.env` (git-ignored), notebooks read them from environment variables, and the Airflow connection is injected as `AIRFLOW_CONN_OLIST_DW`. CI creates random one-off passwords and masks them in its logs.

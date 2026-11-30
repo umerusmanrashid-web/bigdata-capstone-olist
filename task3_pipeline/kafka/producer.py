@@ -49,9 +49,13 @@ def main() -> None:
     parser.add_argument("--bootstrap", default=os.getenv("KAFKA_BOOTSTRAP", "localhost:9092"))
     parser.add_argument("--limit", type=int, default=2000, help="number of events to send")
     parser.add_argument("--rate", type=float, default=200, help="events per second (0 = as fast as possible)")
+    parser.add_argument("--create-topic-only", action="store_true", help="create the topic and exit")
     args = parser.parse_args()
 
     ensure_topic(args.bootstrap)
+    if args.create_topic_only:
+        print(f"Topic '{TOPIC}' is ready")
+        return
     producer = Producer({"bootstrap.servers": args.bootstrap, "acks": "all",
                          "enable.idempotence": True, "linger.ms": 20, "client.id": "olist-producer"})
     acked, failed = Counter(), 0

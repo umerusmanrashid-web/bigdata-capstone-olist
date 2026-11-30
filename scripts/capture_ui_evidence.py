@@ -24,8 +24,10 @@ def airflow(page, out):
     page.goto(f"{AIRFLOW}/login/", wait_until="networkidle")
     page.fill("input#username", "admin")
     page.fill("input#password", os.environ["AIRFLOW_ADMIN_PASSWORD"])
-    page.click("input[type=submit], button[type=submit]")
-    page.wait_for_load_state("networkidle")
+    with page.expect_navigation(wait_until="networkidle"):
+        page.click("input[type=submit], button[type=submit]")
+    if "/login" in page.url:
+        raise SystemExit("Airflow login failed – check AIRFLOW_ADMIN_PASSWORD")
 
     page.goto(f"{AIRFLOW}/home", wait_until="networkidle")
     page.wait_for_timeout(1500)
@@ -70,7 +72,8 @@ if __name__ == "__main__":
     out_dir.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1500, "height": 900})
+        height = 200 if mode == "terminal" else 900          # terminal images shrink to fit their text
+        page = browser.new_page(viewport={"width": 1500, "height": height})
         if mode == "airflow":
             airflow(page, out_dir)
         elif mode == "kafdrop":

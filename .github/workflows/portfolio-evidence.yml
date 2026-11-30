@@ -113,13 +113,21 @@ jobs:
           } | tee task3_pipeline/evidence/airflow_run_cli.txt
           docker compose exec -T airflow bash -c 'cat /opt/airflow/logs/dag_id=olist_delivery_etl/run_id=manual__portfolio_evidence/task_id=*/attempt=1.log' \
             > task3_pipeline/evidence/airflow_task_logs.txt || true
+          # make sure the UI login matches this run's generated password, then capture screenshots
+          docker compose exec -T airflow airflow users reset-password -u admin -p "$AIRFLOW_ADMIN_PASSWORD" > /dev/null
           python scripts/capture_ui_evidence.py airflow task3_pipeline/evidence
 
       # ---------------- Task 3C: Kafka ----------------
       - name: Run Kafka producer and consumer, capture Kafdrop
         run: |
-          python task3_pipeline/kafka/producer.py --limit 2000 --rate 200 | tee task3_pipeline/evidence/kafka_producer_output.txt
-          python task3_pipeline/kafka/consumer.py --group delivery-monitor --idle 15 | tee task3_pipeline/evidence/kafka_consumer_output.txt
+          python task3_pipeline/kafka/producer.py --create-topic-only
+          # consumer starts first and runs concurrently, so it processes events as they stream in
+          python -u task3_pipeline/kafka/consumer.py --group delivery-monitor --idle 20 > task3_pipeline/evidence/kafka_consumer_output.txt 2>&1 &
+          CONSUMER_PID=$!
+          sleep 5
+          python -u task3_pipeline/kafka/producer.py --limit 2000 --rate 200 | tee task3_pipeline/evidence/kafka_producer_output.txt
+          wait $CONSUMER_PID
+          cat task3_pipeline/evidence/kafka_consumer_output.txt
           python scripts/capture_ui_evidence.py kafdrop task3_pipeline/evidence
 
       - name: Render command-line evidence as images
