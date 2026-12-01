@@ -66,6 +66,8 @@ flowchart LR
 ```
 
 ## Setup
+**Relation to the lab environments.** `docker-compose.yml` combines the module's provided environments into one project. It keeps the Week 1 PostgreSQL service (with the Lab 1A seed) and the MongoDB service, plus the Week 2 Spark/JupyterLab image (`task2_pyspark/Dockerfile`, same host port 8889). It then adds the Airflow, Kafka and Kafdrop services used in Weeks 3–4. Week 3 reused the Week 2 project, so it needed no new services.
+
 **Requirements:** Docker Desktop (Compose v2) with at least 8 GB RAM allocated, Python 3.10+ and Git. Java is only needed if you run the Spark notebook outside Docker.
 
 ```bash
