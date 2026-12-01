@@ -152,3 +152,6 @@ No passwords, tokens or `.env` files are committed. Compose reads credentials fr
 Olist (2018) *Brazilian E-Commerce Public Dataset by Olist*. Kaggle. Available at: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce (Accessed: 1 December 2026).
 
 Further references are listed at the end of each notebook and document.
+
+## AI-use statement
+AI tools were used to support parts of the code and documentation; all work was reviewed, run and verified by me.
