@@ -8,7 +8,7 @@ Consuming 'olist-order-events' as group 'delivery-monitor' ... (Ctrl+C to stop)
   LATE  order=ed9fb3a2… state=SP 1 day(s) late (partition 0, offset 125)
   LATE  order=d83e73ca… state=MS 2 day(s) late (partition 2, offset 61)
   LATE  order=9c3fe119… state=SP 3 day(s) late (partition 0, offset 131)
-  LATE  order=ee988188… state=SP 3 day(s) late (partition 0, offset 146)
+  LATE  order=0f213d70… state=MS 9 day(s) late (partition 2, offset 66)
   ...processed 500 events, 28 late (5.6%)
   ...processed 1000 events, 61 late (6.1%)
   ...processed 1500 events, 94 late (6.3%)
@@ -16,7 +16,7 @@ Consuming 'olist-order-events' as group 'delivery-monitor' ... (Ctrl+C to stop)
 
 Processed 2000 events from partitions {0: 1204, 1: 153, 2: 643}
 Late deliveries: 176 (8.8%)
-Median end-to-end latency (producer send -> consumer): 16 ms
+Median end-to-end latency (producer send -> consumer): 17 ms
 
 state   events  late  late %  avg days late
 SP         900    85    9.4%            7.6
