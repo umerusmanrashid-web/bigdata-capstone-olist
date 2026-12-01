@@ -1,7 +1,7 @@
 # Big Data & Cloud-based AI Systems – Capstone Portfolio
 **Olist e-commerce: from relational analysis to big-data processing, orchestration and streaming**
 
-This repository holds my final portfolio for the module. One business theme runs through all of it: **delivery performance and its effect on customers.** Each task uses a different tool for the part of the problem it fits best.
+This repository holds my final portfolio for the module. **Start with [`docs/Portfolio_Report.pdf`](docs/Portfolio_Report.pdf)**: one consolidated report that maps every requirement in the brief to its evidence. One business theme runs through all of it: **delivery performance and its effect on customers.** Each task uses a different tool for the part of the problem it fits best.
 
 | Task | Tool(s) | What it shows | Main deliverable |
 |---|---|---|---|
@@ -14,6 +14,9 @@ This repository holds my final portfolio for the module. One business theme runs
 | Cross-cutting | – | Cloud cost, sustainability, GDPR/LGPD, encryption/logging, lock-in | [`docs/Sustainability_GDPR_Reflection.pdf`](docs/Sustainability_GDPR_Reflection.pdf) |
 
 ## Architecture
+
+![Architecture](docs/architecture.png)
+
 
 ```mermaid
 flowchart LR
