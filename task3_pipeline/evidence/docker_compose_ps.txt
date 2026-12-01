@@ -12,15 +12,15 @@ CONTAINER                           REPOSITORY                        TAG       
 bigdata-capstone-airflow-1          apache/airflow                    2.10.5-python3.11   linux/amd64         b16e19f925ae        438MB               21 months ago
 bigdata-capstone-kafdrop-1          obsidiandynamics/kafdrop          4.0.2               linux/amd64         b1a316d2c2e3        391MB               2 years ago
 bigdata-capstone-kafka-1            apache/kafka                      3.8.0               linux/amd64         c89f315cff96        207MB               2 years ago
-bigdata-capstone-mongo-1            mongo                             7.0                 linux/amd64         41e8195b2791        301MB               10 days ago
-bigdata-capstone-postgres-1         postgres                          16                  linux/amd64         ce8115080264        166MB               6 days ago
-bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook   latest              linux/amd64         75f76758a3d8        578MB               About a minute ago
+bigdata-capstone-mongo-1            mongo                             7.0                 linux/amd64         41e8195b2791        301MB               11 days ago
+bigdata-capstone-postgres-1         postgres                          16                  linux/amd64         ce8115080264        166MB               7 days ago
+bigdata-capstone-spark-notebook-1   bigdata-capstone-spark-notebook   latest              linux/amd64         3eef7de43571        578MB               About a minute ago
 
 $ docker stats --no-stream
 NAME                                CPU %     MEM USAGE / LIMIT
-bigdata-capstone-airflow-1          1.89%     1.596GiB / 15.61GiB
-bigdata-capstone-kafdrop-1          0.07%     314MiB / 15.61GiB
-bigdata-capstone-postgres-1         0.56%     70.62MiB / 15.61GiB
-bigdata-capstone-mongo-1            0.29%     73.01MiB / 15.61GiB
-bigdata-capstone-kafka-1            1.28%     277.6MiB / 15.61GiB
-bigdata-capstone-spark-notebook-1   0.00%     66.83MiB / 15.61GiB
+bigdata-capstone-airflow-1          1.90%     1.588GiB / 15.61GiB
+bigdata-capstone-kafdrop-1          0.08%     245.9MiB / 15.61GiB
+bigdata-capstone-postgres-1         0.57%     70.42MiB / 15.61GiB
+bigdata-capstone-mongo-1            0.33%     72.76MiB / 15.61GiB
+bigdata-capstone-kafka-1            1.11%     275MiB / 15.61GiB
+bigdata-capstone-spark-notebook-1   0.00%     66.85MiB / 15.61GiB
